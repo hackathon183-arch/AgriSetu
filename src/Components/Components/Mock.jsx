@@ -176,13 +176,13 @@ export const mockLocationData = {
 export const mockAuthContext = {
   isAuthenticated: false,
   user: null,
-  userType: null, // 'farmer' or 'wholesaler'
+  userType: null,
   login: (userData, type) => {
-    // Mock login function
+  
     console.log('Mock login:', userData, type);
   },
   logout: () => {
-    // Mock logout function
+    
     console.log('Mock logout');
   }
 };
@@ -191,7 +191,7 @@ export const mockStats = {
   totalFarmers: 15847,
   totalWholesalers: 3254,
   transactionsCompleted: 8956,
-  totalValueTraded: 45672000, // in rupees
-  averagePriceBenefit: 15, // percentage increase for farmers
+  totalValueTraded: 45672000, 
+  averagePriceBenefit: 15, 
   topCrops: ['Orange', 'Mango', 'Grapes', 'Apple', 'Sweet Lemon']
 };

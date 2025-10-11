@@ -17,13 +17,13 @@ export const Navigation = () => {
   return (
     <nav className="sticky top-0 z-50 bg-gradient-to-r from-green-600 via-green-500 to-green-600 shadow-lg transition-colors duration-500">
  <div className="flex items-center justify-between h-20 px-4 md:px-8 w-full">
-        {/* Logo */}
+        
         <Link to="/" className="flex items-center space-x-3 md:space-x-4 logo-container">
           <img src={AgriSetuLogo} alt="AgriSetu Logo" className="h-12 w-auto logo-img" />
           <span className="text-3xl font-extrabold text-white tracking-wide logo-text">AgriSetu</span>
         </Link>
 
-        {/* Desktop Navigation */}
+      
         <div className="hidden md:flex items-center space-x-10">
           {navLinks.map((link) => (
             <Link
@@ -44,7 +44,7 @@ export const Navigation = () => {
           ))}
         </div>
 
-        {/* Buttons */}
+      
         <div className="hidden md:flex items-center space-x-4">
           <Link
             to="/farmer/login"
@@ -60,7 +60,7 @@ export const Navigation = () => {
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
+      
         <button
           className="md:hidden p-2 rounded-md text-white hover:text-yellow-400 transition-colors"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -69,7 +69,6 @@ export const Navigation = () => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex">
           <div
@@ -112,7 +111,7 @@ export const Navigation = () => {
         </div>
       )}
 
-      {/* Slide-in animation and logo hover */}
+   
       <style>
         {`
           @keyframes slide-in-right {

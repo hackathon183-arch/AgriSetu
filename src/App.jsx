@@ -27,7 +27,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          {/* 🌾 PUBLIC ROUTES (with Navigation + Footer) */}
+        
           <Route
             path="/"
             element={
@@ -69,7 +69,7 @@ function App() {
             }
           />
 
-          {/* 👨‍🌾 FARMER AUTH ROUTES */}
+       
           <Route
             path="/farmer/login"
             element={
@@ -91,13 +91,13 @@ function App() {
             }
           />
 
-          {/* ARMER DASHBOARD LAYOUT */}
+         
           <Route path="/farmer/dashboard" element={<FarmerDashboard />}>
             <Route index element={<><DashboardHome /> <Footer /></>} />
             
           </Route>
 
-          {/* 🏪 WHOLESALER ROUTES */}
+     
           <Route
             path="/wholesaler/login"
             element={

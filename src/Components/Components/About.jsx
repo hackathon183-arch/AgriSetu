@@ -55,7 +55,7 @@ export const About = () => {
 
   return (
     <div className="min-h-screen bg-white" style={{ paddingTop: '6rem' }}>
-      {/* Hero Section */}
+   
       <section className="py-16 bg-gradient-to-b from-green-50 to-white">
         <div className="container text-center">
           <h1 className="heading-1 mb-6">About AgriSetu</h1>
@@ -66,7 +66,7 @@ export const About = () => {
         </div>
       </section>
 
-      {/* Mission & Vision */}
+      
       <section className="py-16">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -131,7 +131,6 @@ export const About = () => {
         </div>
       </section>
 
-      {/* Stats */}
       <section className="py-16 bg-white">
         <div className="container">
           <div className="text-center mb-12">

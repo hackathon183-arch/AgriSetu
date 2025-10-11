@@ -9,7 +9,7 @@ export const Footer = () => {
     <footer className="bg-gray-50 border-t border-gray-200 py-12">
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Logo and Description */}
+        
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
                <img src={AgriSetuLogo} alt="AgriSetu Logo" className="h-10 w-auto" />
@@ -33,7 +33,7 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
+        
           <div>
             <h3 className="heading-3 mb-4">Quick Links</h3>
             <ul className="space-y-2">
@@ -44,7 +44,6 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* For Users */}
           <div>
             <h3 className="heading-3 mb-4">For Users</h3>
             <ul className="space-y-2">

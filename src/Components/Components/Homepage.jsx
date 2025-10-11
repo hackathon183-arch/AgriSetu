@@ -45,7 +45,7 @@ export const HomePage = () => {
 
   return (
     <div className="font-sans">
-      {/* Hero Section */}
+     
       <section className="hero-section bg-gradient-to-r from-green-600 via-green-500 to-green-600 text-white relative overflow-hidden">
         <div className="hero-content container mx-auto text-center py-28 px-4 md:px-0">
           <h1 className="hero-title text-5xl md:text-6xl font-extrabold mb-6 leading-tight drop-shadow-lg">
@@ -77,7 +77,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
+     
       <section className="py-16 bg-white shadow-inner">
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -101,7 +101,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* How It Works Section */}
+  
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto">
           <div className="text-center mb-12">
@@ -129,7 +129,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Verification & Logistics Section */}
+     
       <section className="py-16 bg-white">
         <div className="container mx-auto">
           <div className="text-center mb-12">
@@ -156,7 +156,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* Revenue Model Section */}
+    
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto text-center">
           <h2 className="heading-2 text-3xl font-bold mb-4">Win-Win Revenue Model</h2>
@@ -191,7 +191,7 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
+      
       <section className="py-16 bg-white">
         <div className="container mx-auto text-center">
           <h2 className="heading-2 text-3xl font-bold mb-4">Ready to Transform Agricultural Trade?</h2>

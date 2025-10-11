@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
+import Crop from './Crop.js';
 
 const farmerSchema = new mongoose.Schema(
   {
@@ -15,7 +16,7 @@ const farmerSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Hash password before saving
+
 farmerSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
   const salt = await bcrypt.genSalt(10);
@@ -23,10 +24,19 @@ farmerSchema.pre("save", async function (next) {
   next();
 });
 
-// Compare password method
+
 farmerSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
+
+farmerSchema.pre("remove", async function (next) {
+  try {
+    await Crop.deleteMany({ farmer: this._id });
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 const Farmer = mongoose.model("Farmer", farmerSchema);
 export default Farmer;

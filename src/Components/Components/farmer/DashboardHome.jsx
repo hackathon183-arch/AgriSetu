@@ -12,7 +12,7 @@ import {
   Package,
   Mic,
 } from "lucide-react";
-import { mockCrops, mockLocationData } from "../Mock.jsx";
+import { mockLocationData } from "../Mock.jsx";
 
 const formatToINR = (amount) => {
   const formatter = new Intl.NumberFormat('en-IN', {
@@ -56,10 +56,10 @@ export const DashboardHome = () => {
 
     useEffect(() => {
     if (location.hash) {
-      const id = location.hash.substring(1); // Remove the '#'
+      const id = location.hash.substring(1);
       const element = document.getElementById(id);
       if (element) {
-        // Use block: 'start' to align the top of the element to the top of the viewport
+        
         element.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
@@ -69,27 +69,27 @@ export const DashboardHome = () => {
       const fetchCrops = async () => {
         setIsLoading(true);
         try {
-          // 1. Get user info and token from localStorage
+     
           const userInfo = JSON.parse(localStorage.getItem('agrisetu_user'));
           const token = userInfo ? userInfo.token : null;
 
-          // 2. If there's no token, don't even try to fetch.
+       
           if (!token) {
             setIsLoading(false);
             console.log("User not logged in, cannot fetch crops.");
-            return; // Stop the function here
+            return; 
           }
 
-          // 3. Make the fetch request WITH the Authorization header
-          const response = await fetch('https://agrisetu-backend-ooxf.onrender.com/api/farmers/crops', {
+          
+          const response = await fetch(`${import.meta.env.VITE_API_URL}/api/farmers/crops`, {
             headers: {
-              // This is the "ID card" your backend is looking for
+             
               'Authorization': `Bearer ${token}` 
             }
           }); 
 
           if (!response.ok) {
-            // This will now give a more useful error, like "401 Unauthorized" if the token is bad
+           
             throw new Error(`Failed to fetch crops: ${response.status} ${response.statusText}`);
           }
           
@@ -109,8 +109,7 @@ export const DashboardHome = () => {
 
   const processSpeech = async (text) => {
     try {
-      const API_URL = "https://agrisetu-backend-ooxf.onrender.com/details";
-      const response = await fetch(API_URL, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/details`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
@@ -144,13 +143,13 @@ export const DashboardHome = () => {
   };
 
   const handleEditClick = (crop) => {
-  setCropToEdit(crop); // Remember which crop we're editing
+  setCropToEdit(crop); 
   
   setFormData({
     crop: crop.name, 
     quantity: crop.quantity.toString(),
-    amount_per_quintal: (crop.price / crop.quantity).toString(), // Use 'price' instead of 'priceExpected'
-    state: crop.state, // Use direct properties, not nested 'location'
+    amount_per_quintal: (crop.price / crop.quantity).toString(), 
+    state: crop.state, 
     district: crop.district,
     tehsil: crop.tehsil,
     village: crop.village,
@@ -159,7 +158,7 @@ export const DashboardHome = () => {
     photos: crop.photos || [],
   });
     
-    setShowUploadForm(true); // Open the form modal
+    setShowUploadForm(true); 
   };
 
 const handleFileUpload = (e) => {
@@ -183,11 +182,31 @@ const handleFileUpload = (e) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // ... The FormData creation is correct ...
-    const dataToSubmit = new FormData();
-    // ... (all the dataToSubmit.append calls are correct) ...
 
+   
+    const dataToSubmit = new FormData();
+
+   
+    dataToSubmit.append('name', formData.crop); 
+    dataToSubmit.append('quantity', formData.quantity);
+    dataToSubmit.append('price', formData.amount_per_quintal); 
+    dataToSubmit.append('state', formData.state);
+    dataToSubmit.append('district', formData.district);
+    dataToSubmit.append('tehsil', formData.tehsil);
+    dataToSubmit.append('village', formData.village);
+    dataToSubmit.append('harvestDate', formData.harvestDate);
+    dataToSubmit.append('qualityGrade', formData.qualityGrade);
+
+    
+    if (formData.photos.length > 0) {
+      formData.photos.forEach(photoFile => {
+        
+        if (typeof photoFile !== 'string') {
+          dataToSubmit.append('photos', photoFile);
+        }
+      });
+    }
+  
     try {
       const userInfo = JSON.parse(localStorage.getItem('agrisetu_user'));
       const token = userInfo ? userInfo.token : null;
@@ -200,10 +219,10 @@ const handleFileUpload = (e) => {
       let response;
 
       if (cropToEdit) {
-        // --- UPDATE LOGIC ---
+     
         console.log("Sending UPDATE request to backend...");
 
-        response = await fetch(`https://agrisetu-backend-ooxf.onrender.com/api/farmers/crops/${cropToEdit._id}`, {
+        response = await fetch(`${import.meta.env.VITE_API_URL}/api/farmers/crops/${cropToEdit._id}`, {
           method: 'PUT',
           headers: { 'Authorization': `Bearer ${token}` },
           body: dataToSubmit,
@@ -213,16 +232,15 @@ const handleFileUpload = (e) => {
         
         const updatedCropFromServer = await response.json();
         
-        // Update the UI with the real data from the server
         setCrops(prevCrops => prevCrops.map(c => 
           c._id === updatedCropFromServer._id ? updatedCropFromServer : c
         ));
 
       } else {
-        // --- CREATE LOGIC ---
+   
         console.log("Sending CREATE request to backend...");
 
-        response = await fetch(`https://agrisetu-backend-ooxf.onrender.com/api/farmers/crops`, {
+        response = await fetch(`${import.meta.env.VITE_API_URL}/api/farmers/crops`, {
           method: 'POST',
           headers: { 'Authorization': `Bearer ${token}` },
           body: dataToSubmit,
@@ -231,8 +249,6 @@ const handleFileUpload = (e) => {
         if (!response.ok) throw new Error('Failed to create crop.');
 
         const newCropFromServer = await response.json();
-
-        // Update the UI with the real data from the server
         setCrops((prev) => [newCropFromServer, ...prev]);
       }
 
@@ -243,6 +259,7 @@ const handleFileUpload = (e) => {
       closeUploadForm();
     }
   };
+  
 
   const closeUploadForm = () => {
     setShowUploadForm(false);
@@ -262,7 +279,7 @@ const handleFileUpload = (e) => {
 
   return (
     <div className="p-8 flex-1 bg-gradient-to-br from-[#F9FAFB] via-[#ECFDF5] to-[#E8F5E9] min-h-screen transition-all duration-300 font-inter">
-      {/* Header */}
+
       <div className="bg-white/70 backdrop-blur-md rounded-2xl border border-[#E8F5E9] shadow-[0_8px_30px_rgba(0,0,0,0.06)] p-8 mb-10 transition-all">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
@@ -284,7 +301,7 @@ const handleFileUpload = (e) => {
         </div>
       </div>
 
-      {/* Stats Cards */}
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
         {[
           {
@@ -323,7 +340,7 @@ const handleFileUpload = (e) => {
         ))}
       </div>
 
-      {/* Crop List */}
+    
       <div 
         id="your-crops-section"
         className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#E8F5E9] shadow-[0_6px_25px_rgba(0,0,0,0.05)] p-8">
@@ -375,7 +392,7 @@ const handleFileUpload = (e) => {
                     {formatToINR(crop.price)}
                   </p>
                   <p className="text-[#6B7280] text-sm">
-                    {formatToINR(crop.pricePerTon)}/ton
+                    {formatToINR(crop.price / crop.quantity)}/ton
                   </p>
                 </div>
                 <div className="flex space-x-2 justify-end">
@@ -398,7 +415,7 @@ const handleFileUpload = (e) => {
         )}
       </div>
 
-      {/* Upload Form Modal */}
+      
       {showUploadForm && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
@@ -412,7 +429,7 @@ const handleFileUpload = (e) => {
               {cropToEdit ? 'Edit Crop' : 'Upload New Crop'}
             </h3>
 
-            {/* Floating Mic */}
+          
             <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50">
               <div className="relative w-20 h-20 flex items-center justify-center">
                 {isRecording && (
@@ -431,7 +448,7 @@ const handleFileUpload = (e) => {
               </div>
             </div>
 
-            {/* Form */}
+     
             <form onSubmit={handleSubmit} className="space-y-6 mt-4">
               <div className="grid md:grid-cols-2 gap-4">
                 <div>

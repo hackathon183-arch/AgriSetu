@@ -3,24 +3,22 @@ import Crop from '../models/Crop.js';
 import asyncHandler from 'express-async-handler';
 import jwt from "jsonwebtoken";
 
-// Generate JWT Token
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 };
 
-// @desc    Register a new farmer
-// @route   POST /api/farmers/register
+
 export const registerFarmer = async (req, res) => {
   const { name, email, password, state, district, tehsil, village } = req.body;
 
   try {
-    // Check if user already exists
+    
     const farmerExists = await Farmer.findOne({ email });
     if (farmerExists) {
       return res.status(400).json({ message: "Farmer already exists" });
     }
 
-    // Create new farmer
+  
  const farmer = await Farmer.create({ name, email, password, state, district, tehsil, village });
 if (farmer) {
   const savedFarmer = await Farmer.findById(farmer._id).select("-password");
@@ -44,8 +42,7 @@ if (farmer) {
   }
 };
 
-// @desc    Login farmer
-// @route   POST /api/farmers/login
+
 export const loginFarmer = async (req, res) => {
   const { email, password } = req.body;
 
@@ -76,9 +73,7 @@ export const loginFarmer = async (req, res) => {
   }
 };
 
-// @desc    Get logged-in farmer profile
-// @route   GET /api/farmers/profile
-// @access  Private
+
 export const getFarmerProfile = async (req, res) => {
   try {
     const farmer = await Farmer.findById(req.farmer._id).select("-password");
@@ -92,11 +87,6 @@ export const getFarmerProfile = async (req, res) => {
   }
 };
 
-/**
- * @route   GET /api/farmers/crops
- * @desc    Get all crops for the logged-in farmer
- * @access  Private 
- */
 export const getAllCrops = asyncHandler(async (req, res) => {
   const crops = await Crop.find({ farmer: req.farmer._id });
   
@@ -104,20 +94,14 @@ export const getAllCrops = asyncHandler(async (req, res) => {
     res.status(200).json(crops);
   } else {
     res.status(200).json([]);
-    // res.status(404);
-    // throw new Error('No crops found for this farmer.');
+   
   }
 });
 
-// Paste these two functions at the end of your farmerController.js file
 
-/**
- * @desc    Create a new crop
- * @route   POST /api/farmers/crops
- * @access  Private
- */
 export const createCrop = asyncHandler(async (req, res) => {
-  const { name, quantity, price, state, district, tehsil, village, harvestDate } = req.body;
+ 
+  const { name, quantity, price, state, district, tehsil, village, harvestDate, qualityGrade } = req.body;
 
   if (!name || !quantity || !price || !village) {
     res.status(400);
@@ -125,7 +109,7 @@ export const createCrop = asyncHandler(async (req, res) => {
   }
 
   const crop = await Crop.create({
-    farmer: req.farmer._id, // Correctly uses req.farmer._id
+    farmer: req.farmer._id,
     name,
     quantity,
     price,
@@ -134,6 +118,7 @@ export const createCrop = asyncHandler(async (req, res) => {
     tehsil,
     village,
     harvestDate,
+    qualityGrade, 
   });
 
   if (crop) {
@@ -145,11 +130,6 @@ export const createCrop = asyncHandler(async (req, res) => {
 });
 
 
-/**
- * @desc    Update a farmer's crop
- * @route   PUT /api/farmers/crops/:id
- * @access  Private
- */
 export const updateCrop = asyncHandler(async (req, res) => {
   const crop = await Crop.findById(req.params.id);
 
@@ -158,7 +138,7 @@ export const updateCrop = asyncHandler(async (req, res) => {
     throw new Error("Crop not found");
   }
 
-  // Security Check: Make sure the logged-in user owns this crop
+ 
   if (crop.farmer.toString() !== req.farmer._id.toString()) {
     res.status(401);
     throw new Error("User not authorized to update this crop");

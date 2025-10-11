@@ -29,7 +29,7 @@ export const FarmerLogin = () => {
       [name]: value,
     }));
 
-    // Clear validation error when user edits
+    
     if (errors[name]) {
       setErrors((prev) => ({
         ...prev,
@@ -76,7 +76,7 @@ export const FarmerLogin = () => {
       if (isSignup) {
         data = await registerFarmer({
           name: formData.name,
-          email: formData.phone + '@agrisetu.com', // backend expects email field
+          email: formData.phone + '@agrisetu.com',
           password: formData.password,
           state: formData.state,
           district: formData.district,
@@ -90,7 +90,7 @@ export const FarmerLogin = () => {
         });
       }
 
-// After successful login/signup
+
 localStorage.setItem(
   "agrisetu_user",
   JSON.stringify({

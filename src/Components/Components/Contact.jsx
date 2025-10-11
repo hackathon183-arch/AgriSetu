@@ -22,11 +22,11 @@ export const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Mock form submission
+    
     console.log('Contact form submitted:', formData);
     setIsSubmitted(true);
     
-    // Reset form after 3 seconds
+    
     setTimeout(() => {
       setIsSubmitted(false);
       setFormData({
@@ -99,7 +99,7 @@ export const Contact = () => {
 
   return (
     <div className="min-h-screen bg-white" style={{ paddingTop: '6rem' }}>
-      {/* Hero Section */}
+     
       <section className="py-16 bg-gradient-to-b from-green-50 to-white">
         <div className="container text-center">
           <h1 className="heading-1 mb-6">Contact Us</h1>
@@ -109,7 +109,7 @@ export const Contact = () => {
         </div>
       </section>
 
-      {/* Contact Information */}
+  
       <section className="py-16">
         <div className="container">
           <div className="ai-grid mb-16">
@@ -131,7 +131,7 @@ export const Contact = () => {
             ))}
           </div>
 
-          {/* Contact Form */}
+         
           <div className="max-w-4xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12">
               <div>
@@ -256,7 +256,7 @@ export const Contact = () => {
                 )}
               </div>
 
-              {/* FAQ Section */}
+             
               <div>
                 <h2 className="heading-2 mb-6">Frequently Asked Questions</h2>
                 <div className="space-y-6">
@@ -296,7 +296,7 @@ export const Contact = () => {
         </div>
       </section>
 
-      {/* Office Hours */}
+
       <section className="py-16" style={{ backgroundColor: 'var(--bg-section)' }}>
         <div className="container text-center">
           <h2 className="heading-2 mb-8">Office Hours & Support</h2>

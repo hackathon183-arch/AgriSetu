@@ -38,7 +38,7 @@ export const Chatbot = () => {
 
   return (
     <div className="fixed bottom-6 right-6 z-50 font-[Poppins]">
-      {/* Chat Window */}
+   
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -54,7 +54,7 @@ export const Chatbot = () => {
                        rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.12)]
                        flex flex-col overflow-hidden"
           >
-            {/* Header */}
+         
             <div className="flex justify-between items-center bg-gradient-to-r from-[#6FCF97] to-[#34D399] text-white px-4 py-3 shadow-sm">
               <div className="flex items-center gap-2">
                 <img
@@ -74,7 +74,7 @@ export const Chatbot = () => {
               </button>
             </div>
 
-            {/* Messages */}
+      
             <div className="flex-1 overflow-y-auto p-4 space-y-3 text-sm scroll-smooth">
               {chat.map((msg, i) => (
                 <div
@@ -96,7 +96,7 @@ export const Chatbot = () => {
               ))}
             </div>
 
-            {/* Input */}
+          
             <div className="border-t border-[#E5E7EB]/80 p-3 flex items-center bg-white/60 backdrop-blur-xl">
               <input
                 type="text"
@@ -117,12 +117,12 @@ export const Chatbot = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Chat Button (always visible) */}
+
       <motion.button
         onClick={openChat}
         animate={
           !isOpen
-            ? { rotate: [0, 15, -15, 10, -10, 5, 0] } // wave animation when closed
+            ? { rotate: [0, 15, -15, 10, -10, 5, 0] } 
             : {}
         }
         transition={{

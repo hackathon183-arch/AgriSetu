@@ -3,11 +3,22 @@ import { useNavigate } from 'react-router-dom';
 import { Search, MapPin, Filter, ShoppingCart, Eye, Plus, Package, TrendingUp, Users, Calendar } from 'lucide-react';
 import { mockCrops, mockDemands, mockLocationData } from './Mock.jsx';
 
+const formatToINR = (amount) => {
+  const formatter = new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0, 
+  });
+  return formatter.format(Math.round(amount)); 
+};
+
 export const WholesalerDashboard = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
-  const [crops, setCrops] = useState(mockCrops);
+  const [crops, setCrops] = useState([]); 
+  const [isLoading, setIsLoading] = useState(true); 
   const [demands, setDemands] = useState(mockDemands);
+  const MARKUP_RATE = 1.75;
   const [showDemandForm, setShowDemandForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterLocation, setFilterLocation] = useState('');
@@ -28,15 +39,50 @@ export const WholesalerDashboard = () => {
       navigate('/wholesaler/login');
       return;
     }
-    
+
     const parsedUser = JSON.parse(userData);
     if (parsedUser.type !== 'wholesaler') {
-      navigate('/wholesaler/login');
-      return;
-    }
-    
-    setUser(parsedUser.data);
+        navigate('/wholesaler/login');
+        return;
+      }
+       setUser(parsedUser.data);
   }, [navigate]);
+
+  useEffect(() => {
+    const fetchAvailableCrops = async () => {
+      setIsLoading(true);
+      try {
+        const userInfo = JSON.parse(localStorage.getItem('agrisetu_user'));
+        const token = userInfo ? userInfo.token : null;
+
+        if (!token) {
+          setIsLoading(false);
+          console.log("Wholesaler not logged in.");
+          return;
+        }
+
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/api/wholesalers/crops/available`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch available crops: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        setCrops(data); 
+
+      } catch (error) {
+        console.error("Error fetching available crops:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchAvailableCrops();
+  }, []); 
 
   const handleLogout = () => {
     localStorage.removeItem('agrisetu_user');
@@ -84,11 +130,19 @@ export const WholesalerDashboard = () => {
     });
   };
 
+
   const filteredCrops = crops.filter(crop => {
-    const matchesSearch = crop.cropName.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesLocation = !filterLocation || 
-      crop.location.state.includes(filterLocation) || 
-      crop.location.district.includes(filterLocation);
+   
+    if (!crop || !crop.farmer) {
+      return false;
+    }
+    
+    const matchesSearch = crop.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesLocation = !filterLocation ||
+      (crop.farmer.state && crop.farmer.state.toLowerCase().includes(filterLocation.toLowerCase())) ||
+      (crop.farmer.district && crop.farmer.district.toLowerCase().includes(filterLocation.toLowerCase())) ||
+      (crop.farmer.village && crop.farmer.village.toLowerCase().includes(filterLocation.toLowerCase()));
+    
     return matchesSearch && matchesLocation;
   });
 
@@ -98,7 +152,7 @@ export const WholesalerDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-50" style={{ paddingTop: '6rem' }}>
-      {/* Dashboard Header */}
+     
       <div className="dashboard-header">
         <div className="container">
           <div className="flex justify-between items-center">
@@ -129,7 +183,7 @@ export const WholesalerDashboard = () => {
       </div>
 
       <div className="container py-8">
-        {/* Stats Cards */}
+     
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="dashboard-card text-center">
             <Package className="w-8 h-8 text-orange-500 mx-auto mb-2" />
@@ -153,7 +207,7 @@ export const WholesalerDashboard = () => {
           </div>
         </div>
 
-        {/* Search and Filter */}
+      
         <div className="dashboard-card mb-8">
           <h3 className="heading-3 mb-4">Search Available Crops</h3>
           <div className="grid md:grid-cols-3 gap-4">
@@ -189,49 +243,64 @@ export const WholesalerDashboard = () => {
           </div>
         </div>
 
-        {/* Available Crops */}
         <div className="dashboard-card mb-8">
-          <h3 className="heading-3 mb-6">Available Crops ({filteredCrops.length})</h3>
-          {filteredCrops.length === 0 ? (
+          <h3 className="heading-3 mb-6">Available Crops ({isLoading ? '...' : filteredCrops.length})</h3>
+
+      
+          {isLoading ? (
+            
             <div className="text-center py-8">
-              <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
               <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
-                No crops match your search criteria
+                Loading available crops...
               </p>
             </div>
           ) : (
+           
+            filteredCrops.length === 0 ? (
+              
+              <div className="text-center py-8">
+                <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                <p className="body-medium" style={{ color: 'var(--text-secondary)' }}>
+                  No crops match your search criteria
+                </p>
+              </div>
+            ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredCrops.map((crop) => (
-                <div key={crop.id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                <div key={crop._id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
                   <div className="flex justify-between items-start mb-3">
-                    <h4 className="font-semibold text-lg">{crop.cropName}</h4>
-                    <span className={`px-2 py-1 text-xs rounded-full ${
-                      crop.qualityGrade === 'A+' ? 'bg-green-100 text-green-800' : 
-                      crop.qualityGrade === 'A' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'
-                    }`}>
-                      Grade {crop.qualityGrade}
-                    </span>
+                    <h4 className="font-semibold text-lg">{crop.name}</h4>
+                    {crop.qualityGrade && 
+                      <span className={`px-2 py-1 text-xs rounded-full ${
+                        crop.qualityGrade === 'A+' ? 'bg-green-100 text-green-800' : 
+                        crop.qualityGrade === 'A' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800'
+                      }`}>
+                        Grade {crop.qualityGrade}
+                      </span>
+                    }
                   </div>
                   
-                  <div className="space-y-2 mb-4">
+
+                <div className="space-y-2 mb-4">
                     <p className="body-small">
                       <Package className="inline w-3 h-3 mr-1" />
                       <strong>{crop.quantity} tons</strong> available
                     </p>
                     <p className="body-small">
                       <MapPin className="inline w-3 h-3 mr-1" />
-                      {crop.location.village}, {crop.location.district}, {crop.location.state}
+                    
+                      {crop.farmer?.village}, {crop.farmer?.district}, {crop.farmer?.state}
                     </p>
                     <p className="body-small">
                       <Calendar className="inline w-3 h-3 mr-1" />
-                      Harvested: {new Date(crop.harvestDate).toLocaleDateString()}
+                      Harvested: {new Date(crop.harvestDate).toLocaleDateString('en-IN')}
                     </p>
                   </div>
                   
                   <div className="mb-4">
                     <p className="body-small text-gray-600">Expected Price</p>
-                    <p className="font-semibold text-green-600 text-lg">₹{crop.pricePerTon.toLocaleString()}/ton</p>
-                    <p className="body-small text-gray-500">Total: ₹{crop.priceExpected.toLocaleString()}</p>
+                    <p className="font-semibold text-green-600 text-lg">{formatToINR((crop.price * MARKUP_RATE) / crop.quantity)}/ton</p>
+                    <p className="body-small text-gray-500">Total: {formatToINR(crop.price * MARKUP_RATE)}</p>
                   </div>
                   
                   <div className="flex space-x-2">
@@ -247,10 +316,11 @@ export const WholesalerDashboard = () => {
                 </div>
               ))}
             </div>
+            ) 
           )}
         </div>
 
-        {/* Your Demands */}
+   
         <div className="dashboard-card">
           <h3 className="heading-3 mb-6">Your Posted Demands ({demands.length})</h3>
           {demands.length === 0 ? (
@@ -303,7 +373,7 @@ export const WholesalerDashboard = () => {
         </div>
       </div>
 
-      {/* Demand Form Modal */}
+    
       {showDemandForm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-screen overflow-y-auto">

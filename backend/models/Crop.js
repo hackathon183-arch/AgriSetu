@@ -2,11 +2,11 @@ import mongoose from "mongoose";
 
 const cropSchema = new mongoose.Schema(
   {
-    // Link to the farmer who created this crop
+   
     farmer: {
       type: mongoose.Schema.Types.ObjectId,
       required: true,
-      ref: "Farmer", // This connects it to your Farmer model
+      ref: "Farmer", 
     },
     name: {
       type: String,
@@ -40,8 +40,12 @@ const cropSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
+    qualityGrade: {  
+      type: String,
+      default: 'A',
+    },
     photos: {
-      type: [String], // An array of strings (which will be image URLs)
+      type: [String], 
       default: [],
     },
     status: {
@@ -50,7 +54,7 @@ const cropSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // Automatically adds createdAt and updatedAt fields
+    timestamps: true, 
   }
 );
 

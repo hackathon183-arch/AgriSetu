@@ -18,14 +18,14 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [user, setUser] = useState(null);
 
-  // Detect window resize
+ 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Load user from localStorage
+
   useEffect(() => {
     const storedUser = localStorage.getItem("agrisetu_user");
     if (storedUser) {
@@ -56,7 +56,7 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
 
   return (
     <>
-      {/* Mobile Header */}
+    
       {isMobile && (
         <div className="flex justify-between items-center bg-gradient-to-r from-[#6FCF97] to-[#34D399] text-white p-4 shadow-md md:hidden rounded-b-2xl">
           <span className="font-semibold tracking-wide text-lg drop-shadow-sm">
@@ -71,7 +71,7 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
         </div>
       )}
 
-      {/* Sidebar */}
+     
       <div
         className={`
           fixed top-0 left-0 h-screen z-50
@@ -82,7 +82,7 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
           ${isMobile ? `transform ${isOpen ? "translate-x-0" : "-translate-x-full"}` : ""}
         `}
       >
-        {/* Toggle Button (Desktop) */}
+      
         <div className="hidden md:flex justify-end p-3">
           <button
             onClick={toggleSidebar}
@@ -92,7 +92,6 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
           </button>
         </div>
 
-        {/* Navigation */}
         <nav className="flex-1 px-3 py-4 space-y-2 overflow-y-auto scrollbar-thin scrollbar-thumb-[#C9E4D8]">
           {links.map((link) => {
             const isActive = location.pathname + location.hash === link.path;
@@ -129,7 +128,7 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
           })}
         </nav>
 
-        {/* Profile Section */}
+      
         <div
           className={`flex items-center px-4 py-3 mt-2 border-t border-[#E0E0E0]/70 transition-all duration-300 ${
             isOpen ? "justify-start space-x-3" : "justify-center"
@@ -155,7 +154,6 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
           )}
         </div>
 
-        {/* Logout Button */}
         <button
           onClick={onLogout}
           className={`
@@ -170,7 +168,7 @@ export const Sidebar = ({ userType, onLogout, onToggle }) => {
         </button>
       </div>
 
-      {/* Overlay (Mobile) */}
+    
       {isMobile && isOpen && (
         <div
           className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 animate-fadeIn"

@@ -114,7 +114,7 @@ export const HowItWorks = () => {
 
   return (
     <div className="min-h-screen bg-white" style={{ paddingTop: '6rem' }}>
-      {/* Hero Section */}
+     
       <section className="py-16 bg-gradient-to-b from-green-50 to-white">
         <div className="container text-center">
           <h1 className="heading-1 mb-6">How AgriSetu Works</h1>
@@ -124,7 +124,7 @@ export const HowItWorks = () => {
         </div>
       </section>
 
-      {/* Process Steps */}
+    
       <section className="py-16">
         <div className="container">
           <div className="space-y-16">
@@ -171,7 +171,6 @@ export const HowItWorks = () => {
         </div>
       </section>
 
-      {/* Benefits Section */}
       <section className="py-16" style={{ backgroundColor: 'var(--bg-section)' }}>
         <div className="container">
           <div className="text-center mb-12">
@@ -182,7 +181,7 @@ export const HowItWorks = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Farmer Benefits */}
+         
             <div>
               <h3 className="heading-3 mb-8 text-green-600">For Farmers</h3>
               <div className="space-y-6">
@@ -204,7 +203,7 @@ export const HowItWorks = () => {
               </div>
             </div>
 
-            {/* Wholesaler Benefits */}
+         
             <div>
               <h3 className="heading-3 mb-8 text-orange-500">For Wholesalers</h3>
               <div className="space-y-6">
@@ -229,7 +228,7 @@ export const HowItWorks = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
+    
       <section className="py-16 bg-white">
         <div className="container text-center">
           <h2 className="heading-2 mb-4">Ready to Get Started?</h2>
