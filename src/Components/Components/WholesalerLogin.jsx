@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Sprout, User, Phone, MapPin, Eye, EyeOff, Building } from 'lucide-react';
-import { mockLocationData } from './Mock'; // mockLocationData is still useful for dropdowns
+import { mockLocationData } from './Mock'; 
 import AgriSetuLogo from './AgriSetuLogo.png';
 
 export const WholesalerLogin = () => {
@@ -148,7 +148,7 @@ export const WholesalerLogin = () => {
                 <Phone className="inline w-4 h-4 mr-1" />
                 Phone Number
               </label>
-              <input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleInputChange} className="form-input" placeholder="+91-9876543210" />
+              <input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleInputChange} className="form-input" placeholder="Enter number here" />
               {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
             </div>
             <div className="form-group">

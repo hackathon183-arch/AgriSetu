@@ -43,10 +43,7 @@ export const FarmerLogin = () => {
 
     if (!formData.phone) {
       newErrors.phone = 'Phone number is required';
-    } else if (!/^\+91-\d{10}$/.test(formData.phone)) {
-      newErrors.phone = 'Please enter valid phone number (+91-XXXXXXXXXX)';
-    }
-
+    } 
     if (!formData.password) {
       newErrors.password = 'Password is required';
     } else if (formData.password.length < 6) {
@@ -174,7 +171,7 @@ localStorage.setItem(
                 value={formData.phone}
                 onChange={handleInputChange}
                 className="form-input"
-                placeholder="+91-9876543210"
+                placeholder="Enter number here"
               />
               {errors.phone && (
                 <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
